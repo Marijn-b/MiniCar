@@ -10,8 +10,10 @@ enum Motorlist {
 
 enum Direction1 {
     //% block="Forward"
+    //% block.loc.nl="Voorwaarts"
     Forward = 0,
     //% block="Backward"
+    //% block.loc.nl="Achterwaards"
     Backward = 1
 }
 enum LED_rgb_L_R {
@@ -23,38 +25,52 @@ enum LED_rgb_L_R {
 
 enum LED_color {
     //% block="red"
+    //% block.loc.nl="rood"
     red1 = 1,
     //% block="green"
+    //% block.loc.nl="groen"
     green1 = 2,
     //% block="blue"
+    //% block.loc.nl="blauw"
     blue1 = 3,
     //% block="cyan"
+    //% block.loc.nl="lichtblauw"
     cyan = 4,
     //% block="purple"
+    //% block.loc.nl="paars"
     purple = 5,
     //% block="white"
+    //% block.loc.nl="wit"
     white = 6,
     //% block="yellow"
+    //% block.loc.nl="geel"
     yellow = 7,
     //% block="Turn off LED"
+    //% block.loc.nl="zet uit"
     black = 8,
 
 }
 enum pwm_led_l {
     //% black="red"
+    //% block.loc.nl="rood"
     pwm_red_r = 0x08,
     //% black="green"
+    //% block.loc.nl="groen"
     pwm_green_r = 0x07,
     //% black="blue"
+    //% block.loc.nl="blauw"
     pwm_blue_r = 0x06,
 }
 
 enum pwm_led_r {
     //% black="red"
+    //% block.loc.nl="rood"
     pem_red_l = 0x09,
     //% black="green"
+    //% block.loc.nl="groen"
     pwm_green_l = 0x0a,
     //% black="blue"
+    //% block.loc.nl="blauw"
     pwm_blue_l = 0x05,
 }
 
@@ -62,6 +78,7 @@ enum pwm_led_r {
 namespace MiniCar {
 
     //% block="motor = | %motor Direction = | $direction speed = $pwmvalue"
+    //% block.loc.nl="motor = | %motor Richting = | $direction Snelheid = $pwmvalue"
     //% pwmvalue.min=0 pwmvalue.max=255 
     //% group="Motor" weight=65
     export function motor(motor: Motorlist, direction: Direction1, pwmvalue: number) {
@@ -83,6 +100,7 @@ namespace MiniCar {
 
 
     //% block="LED Show"
+    //% block.loc.nl="LED show"
     //% group="RGB LED" weight=65
     export function led_show() {
         let a, s, d;
@@ -140,6 +158,7 @@ namespace MiniCar {
     }
 
     //% block="LED_R= |%color PWM= |$value"
+    //% block.loc.nl="LED_R= |%color PWM= |$value"
     //% direction.shadow=timePicker
     //% value.min=0 value.max=255
     //% group="RGB LED" weight=66
@@ -147,6 +166,7 @@ namespace MiniCar {
         motor_i2cWrite(color, value);
     }
     //% block="LED_L= |%color PWM= |$value"
+    //% block.loc.nl="LED_L= |%color PWM= |$value"
     //% direction.shadow=timePicker
     //% value.min=0 value.max=255
     //% group="RGB LED" weight=67
@@ -155,6 +175,7 @@ namespace MiniCar {
     }
 
     //% block="LED OFF"
+    //% block.loc.nl="Led uit"
     //% group="RGB LED" weight=64
     export function LED_OFF() {
         motor_i2cWrite(0x08, 255); motor_i2cWrite(0x07, 255); motor_i2cWrite(0x06, 255);
@@ -163,6 +184,7 @@ namespace MiniCar {
 
 
     //% block="RGB = |%place color = |$color"
+    //% block.loc.nl="RGB = |%place kleur = |$color"
     //% direction.shadow=timePicker
     //% group="RGB LED" weight=68
     export function led_rgb(place: LED_rgb_L_R, color: LED_color) {
@@ -216,6 +238,7 @@ namespace MiniCar {
     pins.setPull(TRIG_PIN, PinPullMode.PullNone);
     let lastTime = 0;
     //% block="Ultrasonic"
+    //% block.loc.nl="Ultrasoon"
     //% group="Ultrasonic Sensor" weight=67
     export function ultra(): number {
         //send trig pulse
@@ -245,13 +268,17 @@ namespace MiniCar {
      * photoresistance sensor
      */
     //% block="LDR_L "
+    //% block.loc.nl="LDR_links"
     //% group="Photoresistance Sensor" weight=66
+    //% group.loc.nl="licht sensor"
     export function PH1(): number {
         return pins.analogReadPin(AnalogPin.P1);
     }
 
     //% block="LDR_R "
+    //% block.loc.nl="LDR_rechts"
     //% group="Photoresistance Sensor" weight=66
+    //% group.loc.nl="licht sensor"
     export function PH2(): number {
         return pins.analogReadPin(AnalogPin.P0);
     }
@@ -264,14 +291,18 @@ namespace MiniCar {
     pins.setPull(DigitalPin.P12, PinPullMode.PullUp);
     pins.setPull(DigitalPin.P13, PinPullMode.PullUp);
     //% block="Line Tracking"
+    //% block.loc.nl="lijn volgen"
     //% group="Line Tracking" weight=68
+    //% group.loc.nl="Lijn volgen"
     export function LineTracking(): number {
         let val = pins.digitalReadPin(DigitalPin.P12) << 0 | pins.digitalReadPin(DigitalPin.P13) << 1;
         return val;
     }
 
     //% block="set servo to angle %angle"
+    //% block.loc.nl="zet servo hoek"
     //% group="Servo" weight=69
+    //% group.loc.nl="Servo"
     //% angle.min=0 angle.max.max=180
     export function setServo(angle: number): void {
         pins.servoWritePin(AnalogPin.P2, angle)
